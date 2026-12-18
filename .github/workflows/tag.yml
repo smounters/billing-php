@@ -1,0 +1,33 @@
+name: tag
+
+on:
+  pull_request:
+    types: [closed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  # Packagist reads the tag; only merged regeneration PRs (smounters-apps sdk.yml) are tagged.
+  tag:
+    if: github.event.pull_request.merged && startsWith(github.head_ref, 'sdk-regen/')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.merge_commit_sha }}
+          fetch-depth: 0
+          fetch-tags: true
+      - name: tag the top CHANGELOG version
+        run: |
+          set -euo pipefail
+          v="v$(sed -n 's/^## \([0-9][^ ]*\)$/\1/p' CHANGELOG.md | head -1)"
+          if git rev-parse -q --verify "refs/tags/$v" >/dev/null; then
+            echo "$v already tagged"
+            exit 0
+          fi
+          git tag "$v"
+          git push origin "$v"
