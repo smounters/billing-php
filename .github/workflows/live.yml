@@ -1,0 +1,33 @@
+name: live
+
+# Runs the scenario against the dev server; the matrix is serial because the test merchant is shared.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "29 6 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        php: ["8.2", "8.6"]
+    env:
+      BILLING_API_KEY: ${{ secrets.BILLING_API_KEY }}
+      BILLING_API_SECRET: ${{ secrets.BILLING_API_SECRET }}
+      BILLING_BASE_URL: ${{ secrets.BILLING_BASE_URL }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: mbstring
+          coverage: none
+          tools: composer:v2
+      - run: composer install --no-interaction --no-progress
+      - run: vendor/bin/phpunit --group live

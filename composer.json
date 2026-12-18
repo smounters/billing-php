@@ -1,0 +1,53 @@
+{
+    "name": "smounters/billing",
+    "description": "Official PHP SDK for SMounters Billing: signed requests, retries, idempotency, typed errors, webhook verification.",
+    "type": "library",
+    "license": "MIT",
+    "homepage": "https://docs.smounters.com",
+    "keywords": ["smounters", "billing", "payments", "sdk", "webhooks"],
+    "support": {
+        "issues": "https://github.com/smounters/billing-php/issues",
+        "source": "https://github.com/smounters/billing-php",
+        "docs": "https://docs.smounters.com"
+    },
+    "require": {
+        "php": ">=8.2",
+        "ext-hash": "*",
+        "ext-json": "*",
+        "php-http/discovery": "^1.19",
+        "psr/http-client": "^1.0",
+        "psr/http-factory": "^1.0",
+        "psr/http-message": "^1.1 || ^2.0"
+    },
+    "require-dev": {
+        "guzzlehttp/guzzle": "^7.4 || ^8.0",
+        "guzzlehttp/psr7": "^2.4 || ^3.0",
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^11.5 || ^12.0 || ^13.0"
+    },
+    "suggest": {
+        "guzzlehttp/guzzle": "Default HTTP client (any PSR-18 client works)."
+    },
+    "autoload": {
+        "psr-4": {
+            "SMounters\\Billing\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "SMounters\\Billing\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "php-http/discovery": true
+        }
+    },
+    "scripts": {
+        "stan": "phpstan analyse --memory-limit=1G",
+        "test": "phpunit --exclude-group live"
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
