@@ -13,11 +13,11 @@ final readonly class ChargeUsageBatchRequest extends Dto
 {
     /**
      * @param string|null $organizationId
-     * @param list<ChargeUsageItem>|null $items
+     * @param list<ChargeUsageItem> $items
      */
     public function __construct(
         public ?string $organizationId = null,
-        public ?array $items = null,
+        public array $items = [],
     ) {
     }
 

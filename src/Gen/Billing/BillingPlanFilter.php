@@ -15,7 +15,7 @@ use SMounters\Billing\Wire;
 final readonly class BillingPlanFilter extends Dto
 {
     /**
-     * @param list<Product|string>|null $productAnyOf
+     * @param list<Product|string> $productAnyOf
      * @param StringFilter|null $code
      * @param bool|null $active
      * @param IdFilter|null $id
@@ -25,7 +25,7 @@ final readonly class BillingPlanFilter extends Dto
      * @param string|null $serviceCode Only plans that include the enabled service with this code (e.g. the flag billing.bank_transfer).
      */
     public function __construct(
-        public ?array $productAnyOf = null,
+        public array $productAnyOf = [],
         public ?StringFilter $code = null,
         public ?bool $active = null,
         public ?IdFilter $id = null,

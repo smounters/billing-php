@@ -59,7 +59,7 @@ final readonly class BillingPayment extends Dto
      * @param int|null $units Unit mode: the units the payment buys, fixed at creation; 0 = none.
      * @param LocalizedText|null $refundDenied Staff lists: why the rules (RULE_EVENT_REFUND_REQUESTED) deny refunding this top-up whole now; unset = they...
      * @param string|null $documentNumber A customer payment: the merchant's own document (invoice or order number) and its lines, as reported with t...
-     * @param list<DocumentLine>|null $lines
+     * @param list<DocumentLine> $lines
      * @param Money|null $original A customer payment taken in another currency (#778): what the customer paid (amount is that in the merchant...
      * @param string|null $rate
      * @param BillingRateSource|string|null $rateSource
@@ -112,7 +112,7 @@ final readonly class BillingPayment extends Dto
         public ?int $units = null,
         public ?LocalizedText $refundDenied = null,
         public ?string $documentNumber = null,
-        public ?array $lines = null,
+        public array $lines = [],
         public ?Money $original = null,
         public ?string $rate = null,
         public BillingRateSource|string|null $rateSource = null,

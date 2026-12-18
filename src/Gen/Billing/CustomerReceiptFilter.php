@@ -14,11 +14,11 @@ final readonly class CustomerReceiptFilter extends Dto
 {
     /**
      * @param IdFilter|null $customerId
-     * @param list<BillingReceiptKind|string>|null $kindAnyOf
+     * @param list<BillingReceiptKind|string> $kindAnyOf
      */
     public function __construct(
         public ?IdFilter $customerId = null,
-        public ?array $kindAnyOf = null,
+        public array $kindAnyOf = [],
     ) {
     }
 

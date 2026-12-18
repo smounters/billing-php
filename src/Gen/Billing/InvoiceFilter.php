@@ -15,12 +15,12 @@ final readonly class InvoiceFilter extends Dto
 {
     /**
      * @param IdFilter|null $customerId
-     * @param list<BillingInvoiceStatus|string>|null $statusAnyOf
+     * @param list<BillingInvoiceStatus|string> $statusAnyOf
      * @param Interval|null $period Invoices whose period ends in it.
      */
     public function __construct(
         public ?IdFilter $customerId = null,
-        public ?array $statusAnyOf = null,
+        public array $statusAnyOf = [],
         public ?Interval $period = null,
     ) {
     }

@@ -14,7 +14,7 @@ use SMounters\Billing\Wire;
 final readonly class BillingServiceFilter extends Dto
 {
     /**
-     * @param list<Product|string>|null $productAnyOf
+     * @param list<Product|string> $productAnyOf
      * @param IdFilter|null $id
      * @param bool|null $enabled
      * @param bool|null $includeDeleted Console lists only: include the soft-deleted rows.
@@ -22,7 +22,7 @@ final readonly class BillingServiceFilter extends Dto
      * @param bool|null $allMerchants Staff: the catalogs of all merchants (rows with an organization of project BILLING) instead of the project...
      */
     public function __construct(
-        public ?array $productAnyOf = null,
+        public array $productAnyOf = [],
         public ?IdFilter $id = null,
         public ?bool $enabled = null,
         public ?bool $includeDeleted = null,

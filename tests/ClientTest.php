@@ -89,7 +89,7 @@ final class ClientTest extends TestCase
             'result' => ['page' => ['total' => '1']],
             'newThing' => true,
         ], JSON_THROW_ON_ERROR))))->customers()->listCustomers();
-        self::assertNotNull($res->items);
+        self::assertCount(1, $res->items);
         self::assertSame('c1', $res->items[0]->externalId);
         self::assertSame(1, $res->result?->page?->total);
 
@@ -301,5 +301,11 @@ final class ClientTest extends TestCase
         };
         iterator_to_array(Paginator::iterate($list), false);
         self::assertSame(2, $calls);
+    }
+
+    public function testOmittedListsReadAsEmpty(): void
+    {
+        self::assertSame([], ListCustomersResponse::fromArray([])->items);
+        self::assertSame(['query' => ['page' => ['limit' => 10]]], json_decode((string) json_encode(new ListCustomersRequest(query: new ListQuery(page: new Page(limit: 10)))), true));
     }
 }

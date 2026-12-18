@@ -14,12 +14,12 @@ final readonly class ListQuery extends Dto
 {
     /**
      * @param Page|null $page
-     * @param list<Sort>|null $sort Applied in order; empty = the list's default order.
+     * @param list<Sort> $sort Applied in order; empty = the list's default order.
      * @param string|null $search Free-text search; each list documents which columns it covers.
      */
     public function __construct(
         public ?Page $page = null,
-        public ?array $sort = null,
+        public array $sort = [],
         public ?string $search = null,
     ) {
     }

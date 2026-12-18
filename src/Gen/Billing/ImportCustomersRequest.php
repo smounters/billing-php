@@ -13,11 +13,11 @@ final readonly class ImportCustomersRequest extends Dto
 {
     /**
      * @param string|null $organizationId
-     * @param list<ImportCustomerItem>|null $items
+     * @param list<ImportCustomerItem> $items
      */
     public function __construct(
         public ?string $organizationId = null,
-        public ?array $items = null,
+        public array $items = [],
     ) {
     }
 

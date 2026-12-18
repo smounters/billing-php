@@ -14,12 +14,12 @@ final readonly class CustomerSubscriptionFilter extends Dto
 {
     /**
      * @param IdFilter|null $customerId
-     * @param list<BillingSubscriptionStatus|string>|null $statusAnyOf
+     * @param list<BillingSubscriptionStatus|string> $statusAnyOf
      * @param IdFilter|null $planId
      */
     public function __construct(
         public ?IdFilter $customerId = null,
-        public ?array $statusAnyOf = null,
+        public array $statusAnyOf = [],
         public ?IdFilter $planId = null,
     ) {
     }

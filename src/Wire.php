@@ -82,13 +82,13 @@ final class Wire
      * @template T of Dto
      * @param array<array-key, mixed> $d
      * @param class-string<T> $class
-     * @return list<T>|null
+     * @return list<T>
      */
-    public static function objects(array $d, string $k, string $class): ?array
+    public static function objects(array $d, string $k, string $class): array
     {
         $v = $d[$k] ?? null;
         if (!is_array($v)) {
-            return null;
+            return [];
         }
         $out = [];
         foreach ($v as $item) {
@@ -104,13 +104,13 @@ final class Wire
      * @template T of BackedEnum
      * @param array<array-key, mixed> $d
      * @param class-string<T> $class
-     * @return list<T|string>|null
+     * @return list<T|string>
      */
-    public static function enums(array $d, string $k, string $class): ?array
+    public static function enums(array $d, string $k, string $class): array
     {
         $v = $d[$k] ?? null;
         if (!is_array($v)) {
-            return null;
+            return [];
         }
         $out = [];
         foreach ($v as $item) {
@@ -125,25 +125,25 @@ final class Wire
     /**
      * @param array<array-key, mixed> $d
      * @param 'string'|'int'|'float'|'bool'|'mixed' $kind
-     * @return ($kind is 'string' ? list<string>|null : ($kind is 'int' ? list<int>|null : ($kind is 'bool' ? list<bool>|null : list<mixed>|null)))
+     * @return ($kind is 'string' ? list<string> : ($kind is 'int' ? list<int> : ($kind is 'bool' ? list<bool> : list<mixed>)))
      */
-    public static function list(array $d, string $k, string $kind): ?array
+    public static function list(array $d, string $k, string $kind): array
     {
         $v = $d[$k] ?? null;
 
-        return is_array($v) ? array_values(array_filter($v, self::checker($kind))) : null;
+        return is_array($v) ? array_values(array_filter($v, self::checker($kind))) : [];
     }
 
     /**
      * @param array<array-key, mixed> $d
      * @param 'string'|'int'|'float'|'bool'|null $kind
-     * @return ($kind is 'string' ? array<string, string>|null : array<string, mixed>|null)
+     * @return ($kind is 'string' ? array<string, string> : array<string, mixed>)
      */
-    public static function map(array $d, string $k, ?string $kind = null): ?array
+    public static function map(array $d, string $k, ?string $kind = null): array
     {
         $v = $d[$k] ?? null;
         if (!is_array($v)) {
-            return null;
+            return [];
         }
         /** @var array<string, mixed> $v */
         return $kind === null ? $v : array_filter($v, self::checker($kind));

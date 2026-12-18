@@ -17,7 +17,7 @@ abstract readonly class Dto implements JsonSerializable
     {
         $out = [];
         foreach (get_object_vars($this) as $name => $value) {
-            if ($value !== null) {
+            if ($value !== null && $value !== []) {
                 $out[(string) $name] = Wire::out($value);
             }
         }

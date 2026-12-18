@@ -12,10 +12,10 @@ use SMounters\Billing\Wire;
 final readonly class ImportCustomersResponse extends Dto
 {
     /**
-     * @param list<ImportCustomerResult>|null $results One per item of the request, in its order.
+     * @param list<ImportCustomerResult> $results One per item of the request, in its order.
      */
     public function __construct(
-        public ?array $results = null,
+        public array $results = [],
     ) {
     }
 

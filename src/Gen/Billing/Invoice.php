@@ -32,7 +32,7 @@ final readonly class Invoice extends Dto
      * @param string|null $createdAt
      * @param ReceiptParty|null $seller
      * @param ReceiptParty|null $buyer
-     * @param list<InvoiceLine>|null $lines
+     * @param list<InvoiceLine> $lines
      * @param Money|null $writtenOff Written off as a bad debt so far (WriteOffCustomerDebt); what the invoice still asks for is amount - paid -...
      * @param string|null $writtenOffAt
      */
@@ -55,7 +55,7 @@ final readonly class Invoice extends Dto
         public ?string $createdAt = null,
         public ?ReceiptParty $seller = null,
         public ?ReceiptParty $buyer = null,
-        public ?array $lines = null,
+        public array $lines = [],
         public ?Money $writtenOff = null,
         public ?string $writtenOffAt = null,
     ) {

@@ -16,23 +16,23 @@ use SMounters\Billing\Wire;
 final readonly class LedgerTransactionFilter extends Dto
 {
     /**
-     * @param list<Product|string>|null $productAnyOf
-     * @param list<LedgerTransactionKind|string>|null $kindAnyOf
+     * @param list<Product|string> $productAnyOf
+     * @param list<LedgerTransactionKind|string> $kindAnyOf
      * @param IdFilter|null $accountId Transactions that touch any of these accounts.
      * @param StringFilter|null $referenceId
      * @param StringFilter|null $idempotencyKey
-     * @param list<LedgerReferenceType|string>|null $referenceTypeAnyOf
+     * @param list<LedgerReferenceType|string> $referenceTypeAnyOf
      * @param IdFilter|null $organizationId Transactions that touch an account of any of these organizations or of their enrollments (platform lists on...
      * @param Interval|null $created Created in the interval.
      * @param IdFilter|null $id
      */
     public function __construct(
-        public ?array $productAnyOf = null,
-        public ?array $kindAnyOf = null,
+        public array $productAnyOf = [],
+        public array $kindAnyOf = [],
         public ?IdFilter $accountId = null,
         public ?StringFilter $referenceId = null,
         public ?StringFilter $idempotencyKey = null,
-        public ?array $referenceTypeAnyOf = null,
+        public array $referenceTypeAnyOf = [],
         public ?IdFilter $organizationId = null,
         public ?Interval $created = null,
         public ?IdFilter $id = null,

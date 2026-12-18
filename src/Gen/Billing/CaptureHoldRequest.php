@@ -17,14 +17,14 @@ final readonly class CaptureHoldRequest extends Dto
      * @param HoldRef|null $hold
      * @param Money|null $amount The actual amount, zero or more, at most the held one; unset = all of it.
      * @param string|null $documentNumber The merchant's own document (invoice, order number) this belongs to; part of the request, so a repeat of th...
-     * @param list<DocumentLine>|null $lines The lines of that document, informational: the amount of the operation is computed by us (price, rules, quo...
+     * @param list<DocumentLine> $lines The lines of that document, informational: the amount of the operation is computed by us (price, rules, quo...
      */
     public function __construct(
         public ?string $organizationId = null,
         public ?HoldRef $hold = null,
         public ?Money $amount = null,
         public ?string $documentNumber = null,
-        public ?array $lines = null,
+        public array $lines = [],
     ) {
     }
 

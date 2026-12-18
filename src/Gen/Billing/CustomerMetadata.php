@@ -13,10 +13,10 @@ use SMounters\Billing\Wire;
 final readonly class CustomerMetadata extends Dto
 {
     /**
-     * @param array<string, string>|null $values
+     * @param array<string, string> $values
      */
     public function __construct(
-        public ?array $values = null,
+        public array $values = [],
     ) {
     }
 

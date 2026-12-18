@@ -14,13 +14,13 @@ final readonly class RateTerms extends Dto
 {
     /**
      * @param int|null $bps Basis points (1 bp = 0.01 %) while no tier applies.
-     * @param list<RateTier>|null $tiers The volume ladder; from_volume values are unique and above 0.
-     * @param list<RateException>|null $exceptions
+     * @param list<RateTier> $tiers The volume ladder; from_volume values are unique and above 0.
+     * @param list<RateException> $exceptions
      */
     public function __construct(
         public ?int $bps = null,
-        public ?array $tiers = null,
-        public ?array $exceptions = null,
+        public array $tiers = [],
+        public array $exceptions = [],
     ) {
     }
 

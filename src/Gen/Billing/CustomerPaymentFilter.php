@@ -16,15 +16,15 @@ final readonly class CustomerPaymentFilter extends Dto
 {
     /**
      * @param IdFilter|null $customerId
-     * @param list<BillingPaymentKind|string>|null $kindAnyOf
-     * @param list<BillingPaymentStatus|string>|null $statusAnyOf
+     * @param list<BillingPaymentKind|string> $kindAnyOf
+     * @param list<BillingPaymentStatus|string> $statusAnyOf
      * @param Interval|null $created
      * @param StringFilter|null $documentNumber The merchant's document number; the list search finds it too.
      */
     public function __construct(
         public ?IdFilter $customerId = null,
-        public ?array $kindAnyOf = null,
-        public ?array $statusAnyOf = null,
+        public array $kindAnyOf = [],
+        public array $statusAnyOf = [],
         public ?Interval $created = null,
         public ?StringFilter $documentNumber = null,
     ) {

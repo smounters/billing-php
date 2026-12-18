@@ -35,7 +35,7 @@ final readonly class BillingSubscription extends Dto
      * @param Money|null $periodPaid Console only: what the current period was charged (with the upgrades in it), when it was first charged and...
      * @param string|null $periodPaidAt
      * @param string|null $periodRefundedAt
-     * @param list<string>|null $periodPaymentIds Console only: the payments that paid the current period's charges (billing_receipts.payment_id); a refund o...
+     * @param list<string> $periodPaymentIds Console only: the payments that paid the current period's charges (billing_receipts.payment_id); a refund o...
      * @param Money|null $periodToBalance Console only: what a refund of the current period would leave on the organization's balance (charges paid f...
      * @param string|null $customerId A merchant's customer subscription (organization_id is the merchant): the customer and its id at the merchant.
      * @param string|null $customerExternalId
@@ -63,7 +63,7 @@ final readonly class BillingSubscription extends Dto
         public ?Money $periodPaid = null,
         public ?string $periodPaidAt = null,
         public ?string $periodRefundedAt = null,
-        public ?array $periodPaymentIds = null,
+        public array $periodPaymentIds = [],
         public ?Money $periodToBalance = null,
         public ?string $customerId = null,
         public ?string $customerExternalId = null,

@@ -15,7 +15,7 @@ use SMounters\Billing\Wire;
 final readonly class TopUpOfferFilter extends Dto
 {
     /**
-     * @param list<Product|string>|null $productAnyOf
+     * @param list<Product|string> $productAnyOf
      * @param StringFilter|null $code
      * @param bool|null $enabled
      * @param IdFilter|null $id
@@ -23,7 +23,7 @@ final readonly class TopUpOfferFilter extends Dto
      * @param bool|null $allMerchants Staff: the catalogs of all merchants (rows with an organization of project BILLING) instead of the project...
      */
     public function __construct(
-        public ?array $productAnyOf = null,
+        public array $productAnyOf = [],
         public ?StringFilter $code = null,
         public ?bool $enabled = null,
         public ?IdFilter $id = null,

@@ -13,10 +13,10 @@ use SMounters\Billing\Wire;
 final readonly class GetSubscriptionMetricsResponse extends Dto
 {
     /**
-     * @param list<SubscriptionMonth>|null $months
+     * @param list<SubscriptionMonth> $months
      */
     public function __construct(
-        public ?array $months = null,
+        public array $months = [],
     ) {
     }
 

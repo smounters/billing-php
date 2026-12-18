@@ -18,7 +18,7 @@ final readonly class WriteOffCustomerDebtRequest extends Dto
      * @param string|null $reason
      * @param string|null $idempotencyKey
      * @param Money|null $amount In the merchant's currency; unset = all the named (or all the open) invoices still ask for.
-     * @param list<string>|null $invoiceIds Only these invoices; empty = every open invoice of the customer.
+     * @param list<string> $invoiceIds Only these invoices; empty = every open invoice of the customer.
      */
     public function __construct(
         public ?string $organizationId = null,
@@ -26,7 +26,7 @@ final readonly class WriteOffCustomerDebtRequest extends Dto
         public ?string $reason = null,
         public ?string $idempotencyKey = null,
         public ?Money $amount = null,
-        public ?array $invoiceIds = null,
+        public array $invoiceIds = [],
     ) {
     }
 

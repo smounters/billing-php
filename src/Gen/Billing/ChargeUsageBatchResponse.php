@@ -12,10 +12,10 @@ use SMounters\Billing\Wire;
 final readonly class ChargeUsageBatchResponse extends Dto
 {
     /**
-     * @param list<ChargeUsageResult>|null $results One per item of the request, in its order.
+     * @param list<ChargeUsageResult> $results One per item of the request, in its order.
      */
     public function __construct(
-        public ?array $results = null,
+        public array $results = [],
     ) {
     }
 

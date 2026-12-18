@@ -15,8 +15,8 @@ final readonly class GetMerchantSummaryResponse extends Dto
 {
     /**
      * @param Money|null $received Reported payments (TOP_UP): the debit of the merchant's CLEARING.
-     * @param list<MerchantMethodLine>|null $methods Per method of the payment (empty = none given); sorted by received, the biggest first.
-     * @param list<MerchantRevenueLine>|null $revenue Credit of the merchant's REVENUE by kind of the posting (a reversal, a refunded subscription or a lost disp...
+     * @param list<MerchantMethodLine> $methods Per method of the payment (empty = none given); sorted by received, the biggest first.
+     * @param list<MerchantRevenueLine> $revenue Credit of the merchant's REVENUE by kind of the posting (a reversal, a refunded subscription or a lost disp...
      * @param Money|null $revenueTotal
      * @param Money|null $refunded Returned to customers (REFUND): the credit of CLEARING.
      * @param Money|null $chargedBack Lost disputes (CHARGEBACK): the credit of CLEARING; the part beyond the wallet is a negative CHARGEBACK lin...
@@ -30,8 +30,8 @@ final readonly class GetMerchantSummaryResponse extends Dto
      */
     public function __construct(
         public ?Money $received = null,
-        public ?array $methods = null,
-        public ?array $revenue = null,
+        public array $methods = [],
+        public array $revenue = [],
         public ?Money $revenueTotal = null,
         public ?Money $refunded = null,
         public ?Money $chargedBack = null,

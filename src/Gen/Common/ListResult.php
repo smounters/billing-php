@@ -14,12 +14,12 @@ final readonly class ListResult extends Dto
 {
     /**
      * @param Page|null $page
-     * @param list<Sort>|null $sort
+     * @param list<Sort> $sort
      * @param bool|null $totalCapped Offset lists count up to 10000 rows: more matched, and `page.total` is the cap.
      */
     public function __construct(
         public ?Page $page = null,
-        public ?array $sort = null,
+        public array $sort = [],
         public ?bool $totalCapped = null,
     ) {
     }

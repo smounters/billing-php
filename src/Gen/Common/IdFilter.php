@@ -12,11 +12,11 @@ use SMounters\Billing\Wire;
 final readonly class IdFilter extends Dto
 {
     /**
-     * @param list<string>|null $anyOf
+     * @param list<string> $anyOf
      * @param bool|null $negate
      */
     public function __construct(
-        public ?array $anyOf = null,
+        public array $anyOf = [],
         public ?bool $negate = null,
     ) {
     }

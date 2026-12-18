@@ -13,11 +13,11 @@ use SMounters\Billing\Wire;
 final readonly class ListCustomerSubscriptionsResponse extends Dto
 {
     /**
-     * @param list<BillingSubscription>|null $items
+     * @param list<BillingSubscription> $items
      * @param ListResult|null $result
      */
     public function __construct(
-        public ?array $items = null,
+        public array $items = [],
         public ?ListResult $result = null,
     ) {
     }

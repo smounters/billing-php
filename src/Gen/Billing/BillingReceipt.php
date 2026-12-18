@@ -40,7 +40,7 @@ final readonly class BillingReceipt extends Dto
      * @param string|null $customerId A receipt of a merchant's customer: the customer (organization_id is the merchant, numbers run per merchant...
      * @param bool|null $isTest
      * @param string|null $documentNumber A receipt of a merchant's customer payment: the merchant's document number and lines, a snapshot of the pay...
-     * @param list<DocumentLine>|null $lines
+     * @param list<DocumentLine> $lines
      * @param Money|null $original A receipt of a customer payment taken in another currency (#778): what the customer paid and the rate (amou...
      * @param string|null $rate
      * @param int|null $invoiceNumber The number of the plan invoice the receipt's payment answers (#788); 0 = none.
@@ -70,7 +70,7 @@ final readonly class BillingReceipt extends Dto
         public ?string $customerId = null,
         public ?bool $isTest = null,
         public ?string $documentNumber = null,
-        public ?array $lines = null,
+        public array $lines = [],
         public ?Money $original = null,
         public ?string $rate = null,
         public ?int $invoiceNumber = null,

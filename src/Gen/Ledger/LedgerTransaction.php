@@ -20,9 +20,9 @@ final readonly class LedgerTransaction extends Dto
      * @param string|null $idempotencyKey
      * @param LedgerReferenceType|string|null $referenceType
      * @param string|null $referenceId
-     * @param array<string, mixed>|null $metadata Legacy free-form details of the rows written before v1.34; new rows have `details`.
+     * @param array<string, mixed> $metadata Legacy free-form details of the rows written before v1.34; new rows have `details`.
      * @param string|null $createdAt
-     * @param list<LedgerEntry>|null $entries Filled by the lists that ask for entries.
+     * @param list<LedgerEntry> $entries Filled by the lists that ask for entries.
      * @param Money|null $walletDelta The organization's view, filled by the organization lists (LedgerMyService.ListMyLedgerTransactions, Billin...
      * @param Money|null $debtDelta
      * @param LedgerTransactionDetails|null $details
@@ -35,9 +35,9 @@ final readonly class LedgerTransaction extends Dto
         public ?string $idempotencyKey = null,
         public LedgerReferenceType|string|null $referenceType = null,
         public ?string $referenceId = null,
-        public ?array $metadata = null,
+        public array $metadata = [],
         public ?string $createdAt = null,
-        public ?array $entries = null,
+        public array $entries = [],
         public ?Money $walletDelta = null,
         public ?Money $debtDelta = null,
         public ?LedgerTransactionDetails $details = null,

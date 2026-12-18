@@ -35,7 +35,7 @@ final readonly class Hold extends Dto
      * @param bool|null $isOnCredit Spent on credit (the customer is postpaid, #587): the money came from its RECEIVABLE; the invoice that hold...
      * @param string|null $invoiceId
      * @param string|null $documentNumber The merchant's document number and lines given at CreateHold, ChargeUsage or CaptureHold (the last call win...
-     * @param list<DocumentLine>|null $lines
+     * @param list<DocumentLine> $lines
      */
     public function __construct(
         public ?string $id = null,
@@ -59,7 +59,7 @@ final readonly class Hold extends Dto
         public ?bool $isOnCredit = null,
         public ?string $invoiceId = null,
         public ?string $documentNumber = null,
-        public ?array $lines = null,
+        public array $lines = [],
     ) {
     }
 

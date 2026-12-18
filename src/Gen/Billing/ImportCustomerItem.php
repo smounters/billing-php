@@ -17,7 +17,7 @@ final readonly class ImportCustomerItem extends Dto
      * @param string|null $idempotencyKey The key of the record: unique per merchant and mode; a repeat returns the customer it made.
      * @param Customer|null $customer external_id, email, phone, telegram_chat_id, locale, country, metadata and is_postpaid are used.
      * @param Money|null $balance The wallet balance to open with, zero or more (a debt is not imported: billingInvalidAmount); none = zero.
-     * @param list<ImportBonus>|null $bonuses
+     * @param list<ImportBonus> $bonuses
      * @param Money|null $creditLimit Zero or more, in the merchant's currency; none = zero.
      * @param ImportSubscription|null $subscription None = no subscription.
      */
@@ -25,7 +25,7 @@ final readonly class ImportCustomerItem extends Dto
         public ?string $idempotencyKey = null,
         public ?Customer $customer = null,
         public ?Money $balance = null,
-        public ?array $bonuses = null,
+        public array $bonuses = [],
         public ?Money $creditLimit = null,
         public ?ImportSubscription $subscription = null,
     ) {

@@ -12,13 +12,13 @@ use SMounters\Billing\Wire;
 final readonly class StringFilter extends Dto
 {
     /**
-     * @param list<string>|null $anyOf Equals any of the values.
+     * @param list<string> $anyOf Equals any of the values.
      * @param string|null $contains Case-insensitive substring.
      * @param string|null $prefix
      * @param bool|null $negate Inverts the whole condition.
      */
     public function __construct(
-        public ?array $anyOf = null,
+        public array $anyOf = [],
         public ?string $contains = null,
         public ?string $prefix = null,
         public ?bool $negate = null,

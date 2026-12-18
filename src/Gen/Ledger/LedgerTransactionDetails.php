@@ -54,7 +54,7 @@ final readonly class LedgerTransactionDetails extends Dto
      * @param string|null $decisionId The decision of the rules (#492) behind a charge or a bonus: the journal of rule applications has it by thi...
      * @param int|null $paidUnits Unit mode (#697): units bought by a top-up or taken by a charge from paid lots and from bonus lots; a bonus...
      * @param int|null $bonusUnits
-     * @param list<LedgerUnitTake>|null $unitTakes A charge: what it took from each paid lot, so that a reversal puts it back.
+     * @param list<LedgerUnitTake> $unitTakes A charge: what it took from each paid lot, so that a reversal puts it back.
      */
     public function __construct(
         public ?string $reason = null,
@@ -96,7 +96,7 @@ final readonly class LedgerTransactionDetails extends Dto
         public ?string $decisionId = null,
         public ?int $paidUnits = null,
         public ?int $bonusUnits = null,
-        public ?array $unitTakes = null,
+        public array $unitTakes = [],
     ) {
     }
 

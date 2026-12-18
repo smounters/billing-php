@@ -16,12 +16,12 @@ final readonly class CryptoSource extends Dto
     /**
      * @param Network|string|null $network
      * @param Asset|string|null $coin
-     * @param list<CryptoTransfer>|null $transfers
+     * @param list<CryptoTransfer> $transfers
      */
     public function __construct(
         public Network|string|null $network = null,
         public Asset|string|null $coin = null,
-        public ?array $transfers = null,
+        public array $transfers = [],
     ) {
     }
 

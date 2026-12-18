@@ -108,10 +108,16 @@ class Gen:
                 p2, c2 = split(ref)
                 if p2 != pkg:
                     uses.add(f"{ROOT}\\{p2}\\{c2}")
-            ptype = "mixed" if php == "mixed" else f"?{php}" if "|" not in php else f"{php}|null"
-            params.append(f"        public {ptype} ${key} = null,")
-            note = first_line(prop.get("description", ""))
-            docs.append(f"     * @param {doc}|null ${key}" + (f" {note}" if note else ""))
+            note = first_line(prop.get("description", "")) or ""
+            note = f" {note}" if note else ""
+            if php == "array":
+                # proto3 JSON omits empty lists and maps: they read as [] rather than null.
+                params.append(f"        public array ${key} = [],")
+                docs.append(f"     * @param {doc} ${key}{note}")
+            else:
+                ptype = "mixed" if php == "mixed" else f"?{php}" if "|" not in php else f"{php}|null"
+                params.append(f"        public {ptype} ${key} = null,")
+                docs.append(f"     * @param {doc}|null ${key}{note}")
             wire.append(f"            {key}: {build(key)},")
         out = HEADER + f"namespace {ROOT}\\{pkg};\n\n"
         uses.add("SMounters\\Billing\\Dto")

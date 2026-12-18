@@ -19,7 +19,7 @@ final readonly class DocumentLine extends Dto
      * @param Money|null $unitPrice The price of one unit; optional.
      * @param Money|null $amount What the line costs; a discount line may be negative.
      * @param string|null $sku The merchant's code of the item.
-     * @param array<string, string>|null $attributes The merchant's own attributes of the line (size, color...), shown as they are.
+     * @param array<string, string> $attributes The merchant's own attributes of the line (size, color...), shown as they are.
      */
     public function __construct(
         public ?string $name = null,
@@ -27,7 +27,7 @@ final readonly class DocumentLine extends Dto
         public ?Money $unitPrice = null,
         public ?Money $amount = null,
         public ?string $sku = null,
-        public ?array $attributes = null,
+        public array $attributes = [],
     ) {
     }
 

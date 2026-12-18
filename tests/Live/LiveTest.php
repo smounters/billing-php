@@ -65,7 +65,7 @@ final class LiveTest extends TestCase
             self::assertEqualsWithDelta(8.5, (float) $after->balance?->available?->amount, 0.0001);
 
             $transactions = $billing->customers()->listCustomerTransactions(['customerId' => $customerId]);
-            self::assertGreaterThanOrEqual(2, count($transactions->items ?? []));
+            self::assertGreaterThanOrEqual(2, count($transactions->items));
 
             try {
                 $billing->customers()->getCustomer(['id' => Transport::uuidv7()]);

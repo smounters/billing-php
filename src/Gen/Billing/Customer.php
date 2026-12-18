@@ -26,7 +26,7 @@ final readonly class Customer extends Dto
      * @param string|null $deletedAt Set on a soft-deleted customer (staff lists with include_deleted).
      * @param string|null $organizationId The merchant the customer belongs to.
      * @param bool|null $isPostpaid Postpaid (#587): the customer's charges for usage do not take its wallet but go on credit, into its RECEIVA...
-     * @param list<CustomerBlock>|null $blocks The active blocks (output only): the customer's operations they refuse return billingCustomerBlocked.
+     * @param list<CustomerBlock> $blocks The active blocks (output only): the customer's operations they refuse return billingCustomerBlocked.
      */
     public function __construct(
         public ?string $id = null,
@@ -43,7 +43,7 @@ final readonly class Customer extends Dto
         public ?string $deletedAt = null,
         public ?string $organizationId = null,
         public ?bool $isPostpaid = null,
-        public ?array $blocks = null,
+        public array $blocks = [],
     ) {
     }
 

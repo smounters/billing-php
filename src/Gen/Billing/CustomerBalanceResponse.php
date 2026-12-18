@@ -13,15 +13,15 @@ final readonly class CustomerBalanceResponse extends Dto
 {
     /**
      * @param BillingBalance|null $balance `balance.held` is the money reserved by holds in flight.
-     * @param list<BillingBonusGrant>|null $bonusLots
-     * @param list<ServiceUnits>|null $units
-     * @param list<BillingUnitLot>|null $unitLots Unit mode (merchant settings `units`): the paid lots that still hold units, oldest first (the order they ar...
+     * @param list<BillingBonusGrant> $bonusLots
+     * @param list<ServiceUnits> $units
+     * @param list<BillingUnitLot> $unitLots Unit mode (merchant settings `units`): the paid lots that still hold units, oldest first (the order they ar...
      */
     public function __construct(
         public ?BillingBalance $balance = null,
-        public ?array $bonusLots = null,
-        public ?array $units = null,
-        public ?array $unitLots = null,
+        public array $bonusLots = [],
+        public array $units = [],
+        public array $unitLots = [],
     ) {
     }
 

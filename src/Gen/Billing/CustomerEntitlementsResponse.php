@@ -13,11 +13,11 @@ final readonly class CustomerEntitlementsResponse extends Dto
 {
     /**
      * @param BillingPlan|null $plan The plan in force: the subscription's, else the merchant's free plan; unset when neither.
-     * @param list<CustomerEntitlement>|null $items Every enabled service of the merchant's catalog, in catalog order.
+     * @param list<CustomerEntitlement> $items Every enabled service of the merchant's catalog, in catalog order.
      */
     public function __construct(
         public ?BillingPlan $plan = null,
-        public ?array $items = null,
+        public array $items = [],
     ) {
     }
 

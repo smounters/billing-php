@@ -17,7 +17,7 @@ final readonly class ChargeUsageItem extends Dto
      * @param string|null $externalRef
      * @param string|null $idempotencyKey
      * @param string|null $documentNumber As in ChargeUsageRequest.
-     * @param list<DocumentLine>|null $lines
+     * @param list<DocumentLine> $lines
      */
     public function __construct(
         public ?string $customerId = null,
@@ -25,7 +25,7 @@ final readonly class ChargeUsageItem extends Dto
         public ?string $externalRef = null,
         public ?string $idempotencyKey = null,
         public ?string $documentNumber = null,
-        public ?array $lines = null,
+        public array $lines = [],
     ) {
     }
 

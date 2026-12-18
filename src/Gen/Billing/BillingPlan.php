@@ -34,7 +34,7 @@ final readonly class BillingPlan extends Dto
      * @param string|null $createdAt
      * @param string|null $updatedAt
      * @param bool|null $featured Recommended among the plans of its period: a badge on the plans page and the landing.
-     * @param list<PlanService>|null $services The services of the plan in the order of the catalog; filled for readers (public and cabinet lists, the pla...
+     * @param list<PlanService> $services The services of the plan in the order of the catalog; filled for readers (public and cabinet lists, the pla...
      * @param string|null $organizationId The merchant whose catalog the plan is in (organization of project BILLING); empty = the project catalog.
      * @param string|null $deletedAt Set when the plan was soft-deleted (shown to staff with include_deleted).
      */
@@ -57,7 +57,7 @@ final readonly class BillingPlan extends Dto
         public ?string $createdAt = null,
         public ?string $updatedAt = null,
         public ?bool $featured = null,
-        public ?array $services = null,
+        public array $services = [],
         public ?string $organizationId = null,
         public ?string $deletedAt = null,
     ) {

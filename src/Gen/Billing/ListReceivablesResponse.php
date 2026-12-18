@@ -13,12 +13,12 @@ use SMounters\Billing\Wire;
 final readonly class ListReceivablesResponse extends Dto
 {
     /**
-     * @param list<Receivable>|null $items
+     * @param list<Receivable> $items
      * @param ListResult|null $result
      * @param Receivable|null $totals The same columns summed over all the customers (not only the page); customer_id is empty.
      */
     public function __construct(
-        public ?array $items = null,
+        public array $items = [],
         public ?ListResult $result = null,
         public ?Receivable $totals = null,
     ) {
