@@ -54,7 +54,7 @@ final class ClientTest extends TestCase
         $fake->customers()->listCustomers();
         $req = $fake->requests[0];
         self::assertSame('POST', $req->getMethod());
-        self::assertSame('https://api.smounters.com/rpc/rpc.v1.billing.CustomerService/ListCustomers', (string) $req->getUri());
+        self::assertSame('https://api.saldanta.com/rpc/rpc.v1.billing.CustomerService/ListCustomers', (string) $req->getUri());
         self::assertSame('{}', $fake->body());
         self::assertSame(Fake::KEY, $req->getHeaderLine('sm-api-key'));
         self::assertSame('application/json', $req->getHeaderLine('content-type'));

@@ -17,7 +17,7 @@ use Throwable;
 /** Signs each POST over its exact body bytes; retries the safe cases, re-signing each attempt. */
 final class Transport
 {
-    public const DEFAULT_BASE_URL = 'https://api.smounters.com';
+    public const DEFAULT_BASE_URL = 'https://api.saldanta.com';
     private const RETRY_STATUS = [429, 502, 503, 504];
 
     private readonly string $baseUrl;
