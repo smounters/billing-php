@@ -1,14 +1,14 @@
 {
     "name": "smounters/billing",
-    "description": "Official PHP SDK for SMounters Billing: signed requests, retries, idempotency, typed errors, webhook verification.",
+    "description": "Official PHP SDK for Saldanta: signed requests, retries, idempotency, typed errors, webhook verification.",
     "type": "library",
     "license": "MIT",
-    "homepage": "https://docs.smounters.com",
+    "homepage": "https://docs.saldanta.com",
     "keywords": ["smounters", "billing", "payments", "sdk", "webhooks"],
     "support": {
         "issues": "https://github.com/smounters/billing-php/issues",
         "source": "https://github.com/smounters/billing-php",
-        "docs": "https://docs.smounters.com"
+        "docs": "https://docs.saldanta.com"
     },
     "require": {
         "php": ">=8.2",

@@ -1,7 +1,7 @@
 # smounters/billing
 
-Official SMounters Billing SDK for PHP 8.2+: signed requests, safe retries, idempotency keys, typed errors, webhook verification.
-Documentation: <https://docs.smounters.com>.
+Official Saldanta SDK for PHP 8.2+: signed requests, safe retries, idempotency keys, typed errors, webhook verification.
+Documentation: <https://docs.saldanta.com>.
 
 > **Server only.** The API secret signs every request. Never put it in a browser, a mobile app or a log.
 
@@ -70,7 +70,7 @@ kept as the raw string (a known one is the backed enum case).
 ### Keys, URLs and test mode
 
 - `apiKey` is `smk_...`; a key with the `smk_test_` prefix works in test mode (test customers, test limits).
-- `baseUrl` defaults to `https://api.smounters.com`. Use `https://dev-api.smounters.com` for the dev stand.
+- `baseUrl` defaults to `https://api.saldanta.com`. Use `https://dev-api.saldanta.com` for the dev stand.
 - `timeout` (default 30 s) bounds a call with its retries; it is also set on the default Guzzle client. With your own
   client, set the per-request timeout on that client. `maxRetries` (default 3) applies to safe retries only.
 - `httpClient`, `requestFactory`, `streamFactory` take your own PSR-18 client and PSR-17 factories (proxies, mTLS, a fake in tests).
@@ -79,7 +79,7 @@ kept as the raw string (a known one is the backed enum case).
 $billing = new Client(
     apiKey: 'smk_...',
     secret: '...',
-    baseUrl: 'https://dev-api.smounters.com',
+    baseUrl: 'https://dev-api.saldanta.com',
     timeout: 10.0,
     maxRetries: 2,
 );
